@@ -590,6 +590,7 @@ async function carrega() {
   selecionaLista(ini.length ? ini : [LISTA[0]], false, lote);
   limpaHash();                                  // a barra fica no link principal: reabrir o site cai na página inicial
   $("#carregando").remove();
+  voltaApres();
 }
 // #5200050 ou #5200050,5209200 (link de uma seleção) ou #lote=11 (municípios do lote, com o lote em destaque)
 // municípios do lote: todos por onde passa a malha do lote (mesma regra dos cartões da página inicial)
@@ -617,6 +618,18 @@ function textosDoMes(meses, MES) {
     sel.value === meses[0].id ? p.delete("mes") : p.set("mes", sel.value);
     location.href = location.pathname + (p.toString() ? "?" + p : "") + "#" + hashDaSel();
   };
+  // 07/12/2026: o mesmo seletor no modo apresentação; troca o mês e volta direto para a apresentação
+  const sa = $("#apres-mes");
+  sa.innerHTML = sel.innerHTML; sa.value = MES; sa.hidden = sel.hidden;
+  sa.onchange = () => { guarda("atlas-apres", "1"); sel.value = sa.value; sel.onchange(); };
+}
+// volta à apresentação depois de trocar o mês nela; a tela cheia só pode ser pedida num clique ou tecla
+function voltaApres() {
+  if (lembra("atlas-apres") !== "1") return;
+  guarda("atlas-apres", "0"); entraApres();
+  const cheia = () => { if (APRES && !document.fullscreenElement && document.documentElement.requestFullscreen)
+    document.documentElement.requestFullscreen().catch(() => {}); };
+  document.addEventListener("pointerdown", cheia, { once: true });
 }
 
 /* ---------------- busca ---------------- */
