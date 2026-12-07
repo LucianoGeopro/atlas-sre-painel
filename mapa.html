@@ -21,7 +21,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <!-- Leaflet 1.9.4 guardado no próprio site (18/11/2026): não depende do unpkg -->
 <link rel="stylesheet" href="lib/leaflet/leaflet.css">
-<link rel="stylesheet" href="style.css?v=16">
+<link rel="stylesheet" href="style.css?v=18">
 <link rel="stylesheet" href="painel.css?v=14">
 <!-- tema (18/11/2026): o site sempre abre no tema claro; o escuro vale só enquanto a aba estiver aberta (sessionStorage) -->
 <script>try { if (/tema=escuro/.test(location.search) || sessionStorage.getItem("painel-tema") === "escuro") document.documentElement.dataset.tema = "escuro"; } catch (e) { if (/tema=escuro/.test(location.search)) document.documentElement.dataset.tema = "escuro"; }
@@ -268,6 +268,7 @@ document.documentElement.classList.add("modo-painel");</script>
   <button id="apres-prox" type="button" title="Próximo município (→)" aria-label="Próximo município">›</button>
   <button id="apres-sair" type="button" title="Sair da apresentação (Esc)">✕ Sair</button>
   <div class="apres-zoom">
+    <select id="apres-mes" class="apres-mes" aria-label="Mês da base do SRE" title="Mês da base do SRE" hidden></select>
     <button id="apres-zmenos" type="button" title="Afastar (−  ou  Ctrl + roda do mouse)" aria-label="Afastar">−</button>
     <button id="apres-zajusta" type="button" title="Ajustar à tela (0)"><span id="apres-zval">100%</span> · Ajustar</button>
     <button id="apres-zmais" type="button" title="Aproximar (+  ou  Ctrl + roda do mouse); com zoom, arraste para mover" aria-label="Aproximar">+</button>
@@ -279,8 +280,8 @@ document.documentElement.classList.add("modo-painel");</script>
 <div id="carregando" class="carregando">Carregando o atlas…</div>
 
 <script src="lib/leaflet/leaflet.js"></script>
-<script src="app.js?v=49"></script>
-<script src="novidades.js?v=39"></script>
+<script src="app.js?v=50"></script>
+<script src="novidades.js?v=40"></script>
 <script src="painel.js?v=4"></script>
 </body>
 </html>
