@@ -85,7 +85,7 @@ async function carrega() {
   ms.sort((a, b) => a[1].ordem - b[1].ordem).forEach(([c, m]) => Object.keys(m.peso || {}).forEach(l => (munLote[l] = munLote[l] || []).push(c)));
   const ids = Object.keys(A.lotes).sort((a, b) => a - b);
   $("#grade").innerHTML = ids.map(l => {
-    const s = A.lotes[l], tot = soma(s), pav = (s.PAV || 0) + (s.DUP || 0), cods = munLote[l] || [];
+    const s = A.lotes[l], tot = soma(s), pav = (s.PAV || 0) + (s.DUP || 0) + (s.EOD || 0), cods = munLote[l] || [];
     const barra = ORD.filter(k => s[k]).map(k => `<i style="flex:${s[k]};background:${SIT[k][1]}" title="${SIT[k][0]}: ${br(s[k], 2)} Km"></i>`).join("");
     return `<a class="cartao" href="mapa.html#lote=${l}" title="Abrir os ${cods.length} municípios do lote ${l} no mapa">
       <div class="foto"><span class="sigla">LOTE ${l}</span>${svgLotes(lotes, l)}</div>
