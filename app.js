@@ -294,7 +294,7 @@ document.querySelectorAll(".sobre-indice [data-ir]").forEach(b => b.onclick = ()
 if (window.ATLAS_RECARGA && lembra("atlas-sobre") === "1") abreSobre(); else guarda("atlas-sobre", "0");
 function resumoSobre() {
   const g = A.goias, ms = Object.values(A.municipios), n = ms.length, l = Object.keys(A.lotes).length;
-  const cad = ((ms[0] && ms[0].notas || "").match(/cadastros de (\d\d\/\d\d\/\d{4})/) || [])[1] || "–";
+  const cad = ((ms[0] && ms[0].notas || "").match(/cadastros de ([^;]+);/) || [])[1] || "–";
   const fx = ms.reduce((a, m) => a + (m.faixa_ha || 0), 0);
   const ip = br(g.idx_pav, 1) + "%", dens = br(g.dens, 1) + " Km/1.000 Km²";
   const pav = (g.situacao.PAV || 0) + (g.situacao.DUP || 0), eop = g.situacao.EOP || 0;
@@ -572,8 +572,8 @@ async function carrega() {
   const pedido = new URLSearchParams(location.search).get("mes");
   const MES = (meses.find(m => m.id === pedido) || meses[0]).id; MES_SITE = MES;
   const nomes = ["municipios", "sre", "dor_linhas", "dor_pontos", "dpj_linhas", "dpj_pontos", "perimetro_urbano", "localidades", "snv_federal", "lotes"];
-  const [atlas, ...geos] = await Promise.all([fetch(`${DADOS}data/${MES}/atlas.json`).then(r => r.json()),
-    ...nomes.map(n => fetch(DADOS + (MENSAIS.has(n) ? `data/${MES}/${n}.geojson` : `data/${n}.geojson`))
+  const [atlas, ...geos] = await Promise.all([fetch(`${DADOS}data/${MES}/atlas.json`, { cache: "no-cache" }).then(r => r.json()),
+    ...nomes.map(n => fetch(DADOS + (MENSAIS.has(n) ? `data/${MES}/${n}.geojson` : `data/${n}.geojson`), { cache: "no-cache" })
       .then(r => r.ok ? r.json() : VAZIO).catch(() => VAZIO))]);   // mês sem projetos: camada vazia
   A = atlas; nomes.forEach((n, i) => GEO[n] = geos[i]);
   textosDoMes(meses, MES); resumoCapa();
@@ -1535,7 +1535,7 @@ async function destacaTrecho(sre, l) {
   let fs = GEO.sre.features.filter(f => f.properties.sre === sre);
   if (!fs.length) {
     const mes = MES_SITE, base = typeof DADOS !== "undefined" ? DADOS : "";
-    SRE_ZOOM[mes] = SRE_ZOOM[mes] || fetch(`${base}data/${mes}/sre_zoom.geojson`).then(r => r.ok ? r.json() : { features: [] })
+    SRE_ZOOM[mes] = SRE_ZOOM[mes] || fetch(`${base}data/${mes}/sre_zoom.geojson`, { cache: "no-cache" }).then(r => r.ok ? r.json() : { features: [] })
       .catch(() => ({ features: [] }));
     fs = (await SRE_ZOOM[mes]).features.filter(f => f.properties.sre === sre);
   }
