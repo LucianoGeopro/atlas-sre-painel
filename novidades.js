@@ -3,7 +3,8 @@
    é lembrado no navegador; o botão #novid-btn (se a página tiver) reabre. Some no modo apresentação e na impressão. */
 (() => {
   "use strict";
-  const NOVIDADES = { id: "2026-12-07", data: "07/12/2026", itens: [
+  const NOVIDADES = { id: "2026-12-07b", data: "07/12/2026", itens: [
+    "<b>07/12/2026</b> – <b>Gerar caderno</b>: escolha o mês do SRE (novembro/2026 ou outubro/2026) e o caderno sai com as páginas daquele mês.",
     "<b>07/12/2026</b> – <b>SRE de novembro/2026</b>: mapa, quadros, gráficos e comparativos passam a usar a malha de novembro. A malha estadual soma 20.704,04 Km (outubro: 20.698,55 Km), com mudanças na situação de trechos e correções de extensão.",
     "<b>07/12/2026</b> – O <b>SRE de outubro/2026</b> continua disponível: escolha o mês no seletor “SRE …” do painel. No modo apresentação, o seletor fica no canto superior esquerdo e troca o mês sem sair da apresentação.",
     "<b>07/12/2026</b> – Obras e projetos sem mudança (cadastros de 27/11/2026).",
