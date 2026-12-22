@@ -54,6 +54,9 @@ body{margin:0;font-family:Arial,Helvetica,sans-serif;background:#d9dde0;color:#2
 </style></head><body>
 <aside id="lado">
   <h1><a href="./" style="color:#fff;text-decoration:none;font-weight:normal;font-size:13px;display:block;margin-bottom:4px">← Início do painel</a>🖨 Gerar caderno</h1>
+  <div class="bloco"><b>SRE</b>
+    <select id="mescad" aria-label="Mês do SRE do caderno" style="width:100%"></select>
+  </div>
   <div class="bloco"><b>Municípios</b>
     <label><input type="radio" name="modo" value="todos" checked> Todos (246)</label>
     <label><input type="radio" name="modo" value="lote"> Um lote <select id="lote"></select></label>
@@ -167,7 +170,12 @@ $('#imprimir').onclick=async()=>{
 window.onafterprint=ajusta;window.onresize=ajusta;
 (async()=>{
   const meses=await fetch(DADOS+"data/meses.json",{cache:"no-cache"}).then(r=>r.json());
-  MESDIR=meses[meses.length-1].id;
+  // 07/12/2026: o caderno sai do SRE do mês escolhido (padrão: o mais recente); trocar o mês recarrega a página
+  const pedido=new URLSearchParams(location.search).get("mes");
+  MESDIR=(meses.find(m=>m.id===pedido)||meses[0]).id;
+  const sm=$('#mescad');
+  sm.innerHTML=meses.map(m=>`<option value="${m.id}"${m.id===MESDIR?" selected":""}>SRE ${m.rotulo.charAt(0).toUpperCase()+m.rotulo.slice(1)}</option>`).join("");
+  sm.onchange=()=>{location.search=sm.value===meses[0].id?"":"?mes="+sm.value};
   const a=await fetch(DADOS+"data/"+MESDIR+"/atlas.json",{cache:"no-cache"}).then(r=>r.json());
   MES=a.rotulo; ED=a.elaboracao.replace(/^./,c=>c.toLowerCase());
   MUN=Object.entries(a.municipios).map(([cod,m])=>{let lote=0,mx=-1;for(const[l,s]of Object.entries(m.peso||{})){const t=Object.values(s).reduce((x,y)=>x+y,0);if(t>mx){mx=t;lote=+l}}return{cod,nome:m.nome,ordem:m.ordem,lote}});
