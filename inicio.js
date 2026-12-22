@@ -65,8 +65,8 @@ function busca(lista) {
 async function carrega() {
   const meses = await fetch(DADOS + "data/meses.json", { cache: "no-cache" }).then(r => r.json());
   const MES = meses[0];
-  const [A, lotes] = await Promise.all([fetch(`${DADOS}data/${MES.id}/atlas.json`).then(r => r.json()),
-    fetch(DADOS + "data/lotes.geojson").then(r => r.json())]);
+  const [A, lotes] = await Promise.all([fetch(`${DADOS}data/${MES.id}/atlas.json`, { cache: "no-cache" }).then(r => r.json()),
+    fetch(DADOS + "data/lotes.geojson", { cache: "no-cache" }).then(r => r.json())]);
   const g = A.goias, ms = Object.entries(A.municipios);
   // obras e projetos: cada código uma vez só (obra que cruza a divisa aparece em mais de um município)
   const obras = new Set(), proj = new Set();
