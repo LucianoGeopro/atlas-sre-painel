@@ -3,8 +3,9 @@
    é lembrado no navegador; o botão #novid-btn (se a página tiver) reabre. Some no modo apresentação e na impressão. */
 (() => {
   "use strict";
-  const NOVIDADES = { id: "2026-12-22b", data: "22/12/2026", itens: [
+  const NOVIDADES = { id: "2026-12-22c", data: "22/12/2026", itens: [
     "<b>22/12/2026</b> – <b>Projetos</b> atualizados com o cadastro do dia: o site passa a mostrar 171 projetos (antes eram 162). Entraram 14 projetos: 8 obras de arte especiais (OAE), entre elas três na <b>GO-108</b>, em São Domingos; duplicação da <b>GO-020</b> (três pontos, em Santa Cruz de Goiás) e da <b>GO-156</b>, em Itaberaí; pavimentação da <b>GO-558</b>, em São Domingos; e restauração da <b>GO-050</b>, em Jataí. Saíram do cadastro 5 projetos: restauração da <b>GO-217</b> e da <b>GO-330</b>, melhoria funcional da <b>GO-346</b> e dois acessos na <b>GO-222</b>, em Nova Veneza. No quadro aparecem as novas etapas <b>Anteprojeto</b> e <b>Projeto + Obra</b>. As obras seguem com o cadastro de 27/11/2026.",
+    "<b>22/12/2026</b> – As <b>páginas do caderno</b> de novembro/2026 (Gerar caderno e modo apresentação) também foram atualizadas com os projetos do dia: mapa, quadro de obras e projetos e gráfico Tipo de Obra.",
     "<b>22/12/2026</b> – <b>Gerar caderno</b>: escolha o mês do SRE (novembro/2026 ou outubro/2026) e o caderno sai todo daquele mês: capa, folha de rosto e páginas dos municípios.",
     "<b>22/12/2026</b> – Na página inicial, o índice de pavimentação de cada lote passa a contar também os trechos em obras de duplicação, que já são pavimentados.",
     "<b>07/12/2026</b> – <b>SRE de novembro/2026</b>: mapa, quadros, gráficos e comparativos passam a usar a malha de novembro. A malha estadual soma 20.704,04 Km (outubro: 20.698,55 Km), com mudanças na situação de trechos e correções de extensão.",
